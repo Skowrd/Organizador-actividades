@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organizador de actividades académicas</title>
+<style>
+body{margin:0;background:#f3f5f8;color:#16233b;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+h1,h2{font-family:Georgia,serif;margin:0 0 .5em}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:#16233b;padding:.6rem 1rem}
+nav b{font-family:Georgia,serif;color:#fff;margin-right:auto}
+nav a,nav button,nav span{color:#d5deee;background:none;border:0;font:inherit;cursor:pointer;text-decoration:none;padding:.3rem .6rem}
+nav a:hover,nav button:hover{background:#2b3d5e;color:#fff}
+main{max-width:960px;margin:0 auto;padding:1.2rem 1rem 3rem}
+.card{background:#fff;border:1px solid #d5dbe5;border-radius:6px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.narrow{max-width:420px;margin:6vh auto}
+p{margin:.6rem 0}label{font-weight:600;font-size:.9rem}
+input,select,textarea{display:block;width:100%;padding:.5rem;border:1px solid #aeb7c7;border-radius:4px;font:inherit;margin-top:.2rem}
+button.pri,a.pri{display:inline-block;background:#1f4e8c;color:#fff;border:1px solid #1f4e8c;border-radius:4px;padding:.5rem .9rem;font:inherit;cursor:pointer;text-decoration:none}
+.sec{color:#1f4e8c;display:inline-block;margin:2px 6px 2px 0}.dng{color:#b8322a;background:none;border:0;font:inherit;cursor:pointer;padding:0;text-decoration:underline;display:inline-block;margin:2px 6px 2px 0}
+.lnk{color:#1f4e8c;background:none;border:0;font:inherit;cursor:pointer;padding:0;text-decoration:underline;display:inline-block;margin:2px 6px 2px 0}
+.errorlist{color:#b8322a;font-weight:600;list-style:none;padding:0;margin:.2rem 0}
+.helptext{display:block;font-size:.8rem;color:#58637a}
+.msg{padding:.6rem 1rem;border-radius:4px;margin-bottom:.8rem;background:#e8f4ee;border:1px solid #2c7a55}
+.msg.info{background:#eaf1fa;border-color:#1f4e8c}.msg.error{background:#fbeceb;border-color:#b8322a}
+.row{display:flex;gap:1rem;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 150px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.item{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-top:1px solid #d5dbe5}
+.mut{color:#58637a}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:.5rem;border-bottom:1px solid #d5dbe5;vertical-align:top}th{font-size:.85rem;color:#58637a}
+.tag{border:1px solid;border-radius:10px;padding:0 .5rem;font-size:.8rem;font-weight:700}
+.Pendiente{color:#9a6208}.Vencida{color:#b8322a}.Completada{color:#2c7a55}.Alta{color:#b8322a}.Media{color:#9a6208}.Baja{color:#58637a}
+.stats{display:flex;gap:1rem;flex-wrap:wrap}.stats div{flex:1 1 140px}.stats strong{display:block;font:700 2rem Georgia,serif}
+form.en{display:inline}
+</style></head>
+<body>
+{% if user.is_authenticated %}
+<nav><b>Organizador académico</b>
+<a href="{% url 'panel' %}">Gestionar actividades académicas</a>
+<a href="{% url 'consulta' %}">Consultar</a><a href="{% url 'registrar' %}">Registrar</a>
+<span>{{ user.nombre }}</span>
+<form method="post" action="{% url 'logout' %}" class="en">{% csrf_token %}<button>Salir</button></form></nav>
+{% endif %}
+<main>
+{% for m in messages %}<div class="msg {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></body></html>

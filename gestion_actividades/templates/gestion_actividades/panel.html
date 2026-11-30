@@ -1,0 +1,23 @@
+{% extends "gestion_actividades/base.html" %}
+{% block content %}
+<h1>Gestionar actividades académicas</h1>
+<div class="card">
+<div class="stats">
+<div><strong>{{ total }}</strong>actividades registradas</div>
+<div><strong>{{ vencidas }}</strong>vencidas</div>
+</div>
+<p><a class="pri" href="{% url 'registrar' %}">Registrar actividad</a>
+<a class="sec" href="{% url 'consulta' %}">Consultar, filtrar, modificar o eliminar</a> ·
+<a class="sec" href="{% url 'asignatura_nueva' %}">Agregar asignatura</a></p>
+</div>
+<div class="cols">
+<div class="card"><h2>Próximas a vencer</h2>
+{% for a in proximas %}<div class="item"><div><b>{{ a.titulo }}</b><br><span class="mut">{{ a.asignatura }} · {{ a.tipo }}</span></div>
+<div>{{ a.fecha_vencimiento|date:"D d/m/Y" }}<br><span class="{{ a.prioridad }}">{{ a.prioridad }}</span></div></div>
+{% empty %}<p class="mut">No tienes actividades pendientes.</p>{% endfor %}</div>
+<div class="card"><h2>Prioridad alta</h2>
+{% for a in altas %}<div class="item"><div><b>{{ a.titulo }}</b><br><span class="mut">{{ a.asignatura }}</span></div>
+<div>{{ a.fecha_vencimiento|date:"D d/m/Y" }}</div></div>
+{% empty %}<p class="mut">Sin pendientes de prioridad alta.</p>{% endfor %}</div>
+</div>
+{% endblock %}

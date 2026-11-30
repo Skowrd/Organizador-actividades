@@ -1,0 +1,6 @@
+{% extends "gestion_actividades/base.html" %}
+{% block content %}
+<div class="card narrow"><h1>Eliminar actividad</h1>
+<p>Vas a eliminar «{{ actividad.titulo }}» ({{ actividad.asignatura }}). Esta acción es permanente. ¿Quieres continuar?</p>
+<form method="post">{% csrf_token %}<button class="pri">Eliminar</button> <a class="sec" href="{% url 'consulta' %}">Cancelar</a></form></div>
+{% endblock %}

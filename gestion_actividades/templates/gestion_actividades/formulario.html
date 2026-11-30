@@ -1,0 +1,12 @@
+{% extends "gestion_actividades/base.html" %}
+{% block content %}
+<div class="card narrow">
+<h1>{{ titulo }}</h1>
+<form method="post" novalidate>{% csrf_token %}
+{{ form.as_p }}
+<button class="pri">{{ boton }}</button>
+{% if cancelar %} <a class="sec" href="{% url cancelar %}">Cancelar</a>{% endif %}
+</form>
+<p>{% for nombre, texto in enlaces %}<a class="sec" href="{% url nombre %}">{{ texto }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+</div>
+{% endblock %}

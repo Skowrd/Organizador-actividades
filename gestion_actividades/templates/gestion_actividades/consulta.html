@@ -1,0 +1,21 @@
+{% extends "gestion_actividades/base.html" %}
+{% block content %}
+<h1>Consultar actividades</h1>
+<form method="get" class="card"><div class="row">
+<div><label>Estado {{ form.estado }}</label></div><div><label>Asignatura {{ form.asignatura }}</label></div>
+<div><label>Desde {{ form.desde }}</label></div><div><label>Hasta {{ form.hasta }}</label></div>
+<div><button class="pri">Filtrar</button> <a class="sec" href="{% url 'consulta' %}">Limpiar</a></div></div></form>
+<div class="card tw">
+{% if actividades %}
+<table><thead><tr><th>Actividad</th><th>Tipo</th><th>Fecha</th><th>Prioridad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+{% for a in actividades %}<tr>
+<td><b>{{ a.titulo }}</b><br><span class="mut">{{ a.asignatura }}</span>{% if a.descripcion %}<br><small class="mut">{{ a.descripcion }}</small>{% endif %}</td>
+<td>{{ a.tipo }}</td><td>{{ a.fecha_vencimiento|date:"D d/m/Y" }}</td><td class="{{ a.prioridad }}">{{ a.prioridad }}</td>
+<td><span class="tag {{ a.estado_visible }}">{{ a.estado_visible }}</span></td>
+<td>{% if a.estado == "Pendiente" %}<form class="en" method="post" action="{% url 'completar' a.pk %}">{% csrf_token %}<button class="lnk">Completar</button></form> {% endif %}
+<a class="sec" href="{% url 'modificar' a.pk %}">Modificar</a>
+<a class="dng" href="{% url 'eliminar' a.pk %}">Eliminar</a></td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="mut">No hay actividades que coincidan.</p>{% endif %}
+</div>
+{% endblock %}
